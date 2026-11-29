@@ -8,11 +8,12 @@ export const dynamic = 'force-static';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// 키워드 페이지 항목에는 pubDate 를 넣지 않는다 — 빌드 시각을 찍으면 매번 수천 건이 '방금 발행'으로 나간다. 발행 시각은 실제 날짜가 있는 블로그 글만.
 export function GET() {
   const date = new Date().toUTCString();
   const item = (title: string, description: string, path: string) => {
     const url = `${SITE_URL}${path}`;
-    return `<item><title>${esc(title)}</title><link>${url}</link><description>${esc(description)}</description><pubDate>${date}</pubDate><guid isPermaLink="true">${url}</guid></item>`;
+    return `<item><title>${esc(title)}</title><link>${url}</link><description>${esc(description)}</description><guid isPermaLink="true">${url}</guid></item>`;
   };
   const items = [
     ...getPosts().map((p) => item(p.title, p.description, postEncPath(p))),
