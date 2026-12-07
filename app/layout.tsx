@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   verification: { google: 'Rs6P4sz52OhqeHP3Uu3Kh-dSxIPwoc1XY-H7artm9bA', other: { 'naver-site-verification': 'd491c44a63a57ad3f4d17f0000786e7783ad294e' } },
 };
 
-export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1, interactiveWidget: 'resizes-content' }; // 키보드가 올라오면 화면 높이를 줄여 문의창이 키보드 위에 맞게
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
