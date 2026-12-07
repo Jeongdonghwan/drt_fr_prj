@@ -13,7 +13,7 @@ import { FrHero, PlaceGallery, Reviews, FeaturePanel, IconCards, GradCards, Step
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [...FR_PAGES, ...X_PAGES].map((p) => ({ slug: p.slug }));
+  return [...FR_PAGES, ...X_PAGES].slice(0, process.env.WEBBLOG ? 1 : undefined).map((p) => ({ slug: p.slug })); // WEBBLOG=1 빌드는 1쪽만(webblog_out.py 가 지움)
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {

@@ -1,15 +1,50 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FR_PAGES, frPath, frEncPath } from '../lib/data';
+import { getPosts, postPath, postEncPath } from '../lib/blog';
 import { BRAND, CONTACT, FR_CORE, FR_WHY, FR_MOTTO } from '../lib/site';
 import { faqJsonLd, pageListJsonLd, ogMeta } from '../lib/jsonld';
-import { JsonLd } from '../components/Common';
+import { IconArrow, JsonLd } from '../components/Common';
 import { Badge, FrHero, PlaceGallery, PhotoStrip, Reviews, FeaturePanel, IconCards, GradCards, StepTrack, Branches, CtaBox, OWNER } from '../components/Fr';
 
 const TITLE = `${BRAND} 가맹 창업 | 강아지·고양이 분양샵 창업 상담`;
 const DESC = `${BRAND} 가맹 창업 안내. 본사 교육·마케팅 지원, 동일 상권 중복 가맹 제한, 상담부터 오픈까지 11단계, ${CONTACT.phone}.`;
 const base = ogMeta(TITLE, DESC, '/', 'home');
-export const metadata: Metadata = { ...base, alternates: { ...base.alternates, types: { 'application/rss+xml': [{ url: '/rss.xml', title: `${BRAND} 지역별 창업 안내` }] } } };
+// WEBBLOG=1(blog.dorothypetfc.co.kr) 빌드: 메인 첫 화면 + 최신 블로그. 문구는 사용자 확정(2026-12-08), og 는 make_og.py 의 blog-home.jpg
+const WB_TITLE = '천안·아산·청주·충주·서산 강아지분양·고양이분양·펫샵 창업 | 도로시펫';
+const WB_DESC = '천안·아산·청주·충주·서산·당진·세종·홍성 강아지분양·고양이분양·펫샵 창업·애견샵 창업·분양샵 가맹·반려동물 창업. 본사 가맹 상담, 도로시펫';
+const wb = ogMeta(WB_TITLE, WB_DESC, '/', 'blog-home');
+export const metadata: Metadata = process.env.WEBBLOG
+  ? { ...wb, alternates: { ...wb.alternates, types: { 'application/rss+xml': [{ url: '/rss.xml', title: `${BRAND} 블로그` }] } } }
+  : { ...base, alternates: { ...base.alternates, types: { 'application/rss+xml': [{ url: '/rss.xml', title: `${BRAND} 지역별 창업 안내` }] } } };
+
+function BlogHome() {
+  const posts = getPosts();
+  return (
+    <main className="g" data-webblog-home>
+      <JsonLd data={pageListJsonLd(`${BRAND} 블로그`, posts.slice(0, 30).map((p) => ({ name: p.title, path: postEncPath(p), image: `/og/blog-${p.slug}.jpg` })))} />
+      <FrHero badge="DOROTHY PET FRANCHISE · BLOG" title={<>{BRAND} 블로그,<br /><em>분양샵 창업 전에 읽는 글</em></>}
+        lead="충남·충북·세종·대전에서 펫샵 창업을 알아보는 분께, 가맹 본사가 상담에서 자주 받는 질문에 답합니다." cards />
+      <section className="g-sec">
+        <div className="wrap">
+          <div className="g-head"><h2>최신 블로그</h2><p>{posts.length}편 · 새 글이 위에 옵니다.</p></div>
+          <ul className="g-posts thumb">
+            {posts.slice(0, 20).map((p) => (
+              <li key={p.slug}>
+                <Link href={postPath(p)}>
+                  <img src={`/og/blog-${p.slug}.jpg`} alt={p.keyword || p.title} width={1200} height={630} loading="lazy" />
+                  <small>{p.date.replace(/-/g, '.')}</small><b>{p.title}</b><span>{p.description}</span>
+                  <IconArrow />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="g-post-home"><Link href="/blog/">전체 글 보기 <IconArrow /></Link></p>
+        </div>
+      </section>
+    </main>
+  );
+}
 
 const FAQ = [
   { q: '창업 비용은 얼마인가요?', a: '점포 크기·입지·인테리어 범위에 따라 달라 본사 방문 상담에서 항목별로 안내합니다.' },
@@ -26,6 +61,7 @@ const SHIFT: [string, string][] = [
 ];
 
 export default function Franchise() {
+  if (process.env.WEBBLOG) return <BlogHome />;
   const groups = new Map<string, typeof FR_PAGES>();
   for (const p of FR_PAGES) {
     const k = p.region ? p.region.sidoName : '전국';

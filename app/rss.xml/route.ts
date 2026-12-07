@@ -16,8 +16,8 @@ export function GET() {
     return `<item><title>${esc(title)}</title><link>${url}</link><description>${esc(description)}</description><guid isPermaLink="true">${url}</guid></item>`;
   };
   const items = [
-    ...getPosts().map((p) => item(p.title, p.description, postEncPath(p))),
-    ...FR_PAGES.map((p) => { const c = composeFr(p); return item(c.title, c.description, frEncPath(p)); }),
+    ...getPosts().map((p) => item(p.title, p.description, postEncPath(p)).replace('</guid>', process.env.WEBBLOG ? `</guid><pubDate>${new Date(`${p.date}T09:00:00+09:00`).toUTCString()}</pubDate>` : '</guid>')),
+    ...(process.env.WEBBLOG ? [] : FR_PAGES).map((p) => { const c = composeFr(p); return item(c.title, c.description, frEncPath(p)); }),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>${esc(BRAND)} 가맹 창업 안내</title><link>${SITE_URL}/</link><description>${esc(BRAND)} 가맹 창업 지역별 안내</description><language>ko</language><lastBuildDate>${date}</lastBuildDate>

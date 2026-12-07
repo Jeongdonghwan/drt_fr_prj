@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPosts, getPost, postPath, postEncPath } from '../../../lib/blog';
-import { BRAND, BUSINESS, SITE_URL } from '../../../lib/site';
+import { getPosts, getPost, postPath, postEncPath, type Block } from '../../../lib/blog';
+import { BRAND, BUSINESS, CONTACT, SITE_URL, tel } from '../../../lib/site';
 import { breadcrumbJsonLd, pageListJsonLd, ogMeta } from '../../../lib/jsonld';
-import { IconArrow, JsonLd } from '../../../components/Common';
+import { IconArrow, IconPhone, JsonLd } from '../../../components/Common';
 import { CtaBox } from '../../../components/Fr';
 
 export const dynamicParams = false;
@@ -19,6 +19,14 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const m = ogMeta(p.title, p.description, postEncPath(p), `blog-${p.slug}`);
   return { ...m, openGraph: { ...m.openGraph, type: 'article' as const, publishedTime: p.date } };
 }
+
+// WEBBLOG 글: 문장 안 '[글자](/경로/)' 만 링크로 — 블로그 밖 경로는 webblog_out.py 가 본 도메인 주소로 바꾼다
+const rich = (t: string) => t.split(/(\[[^\]]+\]\(\/[^)]*\))/g).map((s, i) => { const m = s.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/); return m ? <Link key={i} href={m[2]}>{m[1]}</Link> : s; });
+const block = (b: Block, i: number) =>
+  b.k === 'p' ? <p key={i}>{rich(b.t)}</p>
+  : b.k === 'ul' ? <ul key={i} className="g-post-list">{b.items.map((t) => <li key={t}>{rich(t)}</li>)}</ul>
+  : b.k === 'img' ? <figure key={i} className="g-post-fig"><img src={b.src} alt={b.alt} loading="lazy" /></figure>
+  : <div key={i} className="g-post-table"><table><thead><tr>{b.rows[0].map((c) => <th key={c}>{rich(c)}</th>)}</tr></thead><tbody>{b.rows.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{rich(c)}</td>)}</tr>)}</tbody></table></div>;
 
 export default function PostPage({ params }: { params: { slug: string } }) {
   const p = getPost(params.slug);
@@ -41,6 +49,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           <p className="g-badge">{p.date.replace(/-/g, '.')}</p>
           <h1 className="g-title post">{p.title}</h1>
           <p className="g-lead">{p.description}</p>
+          {process.env.WEBBLOG && <div className="g-actions"><a className="g-btn" href={tel}><IconPhone /><span>가맹 상담 {CONTACT.phone}</span></a></div>}
         </div>
       </section>
       <section className="g-sec">
@@ -49,11 +58,14 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             {p.sections.map((x, i) => (
               <section key={x.h}>
                 <h2 className="g-post-h"><span>{String(i + 1).padStart(2, '0')}</span>{x.h}</h2>
-                {x.p.map((t) => <p key={t}>{t}</p>)}
-                {x.list.length > 0 && <ul className="g-post-list">{x.list.map((t) => <li key={t}>{t}</li>)}</ul>}
+                {process.env.WEBBLOG ? x.blocks.map(block) : <>
+                  {x.p.map((t) => <p key={t}>{t}</p>)}
+                  {x.list.length > 0 && <ul className="g-post-list">{x.list.map((t) => <li key={t}>{t}</li>)}</ul>}
+                </>}
               </section>
             ))}
           </article>
+          {process.env.WEBBLOG && <p className="g-post-home"><Link href="/">{BRAND} 가맹 창업 본 사이트에서 오픈 11단계·운영 매장 보기 <IconArrow /></Link></p>}
         </div>
       </section>
       {others.length > 0 && (

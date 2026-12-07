@@ -655,6 +655,18 @@ body { color: var(--s-900); }
 .g-post-list li { position: relative; padding: 12px 16px 12px 40px; background: var(--s-50); border-radius: var(--r-sm); color: var(--s-700); }
 .g-post-list li::before { content: ""; position: absolute; left: 18px; top: 21px; width: 8px; height: 8px; border-radius: 2px; background: var(--c-500); }
 @media (max-width: 760px) { .g-posts { grid-template-columns: 1fr; } }
+/* 웹블로그 글 — 표·사진·본 사이트 링크, 블로그 홈 목록 썸네일 (WEBBLOG 빌드만 씀) */
+.g-post-fig { margin: 8px 0 22px; }
+.g-post-fig img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); }
+.g-post-table { overflow-x: auto; margin: 4px 0 22px; }
+.g-post-table table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.g-post-table th, .g-post-table td { padding: 10px 12px; border-bottom: 1px solid var(--s-200); text-align: left; vertical-align: top; line-height: 1.6; }
+.g-post-table th { background: var(--s-100); font-weight: 700; }
+.g-post-home { margin: 30px 0 0; text-align: center; }
+.g-post-home a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--c-700); }
+.g-posts.thumb a { grid-template-columns: 128px 1fr; column-gap: 18px; align-items: start; }
+.g-posts.thumb img { grid-row: span 3; width: 128px; height: 67px; object-fit: cover; border-radius: 8px; }
+@media (max-width: 560px) { .g-posts.thumb a { grid-template-columns: 1fr; } .g-posts.thumb img { width: 100%; height: auto; aspect-ratio: 1200 / 630; grid-row: auto; } }
 
 /* ---- 확장 페이지(레이 모범 구조) + h1 수식어 — 2026-11-24 ---- */
 .g-title .hero-sub { display: block; margin-top: 12px; font-size: .44em; font-weight: 600; letter-spacing: -.02em; line-height: 1.4; color: var(--s-500); }

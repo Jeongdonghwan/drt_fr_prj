@@ -2,6 +2,7 @@
   견종 페이지 = 그 견종 분양 사진, 고양이 일반 = 고양이 사진, 강아지 일반 = 강아지 사진, 창업 = 부산본점 매장 사진(네이버 플레이스)
 
   python -I scripts/make_og.py [--force]
+  WEBBLOG=1 python -I scripts/make_og.py   블로그 서브도메인용 og 만 (content/webblog)
 글자는 네이버 정사각형 크롭을 고려해 가운데 630×630 안에 둔다.
 """
 import hashlib, json, os, re, sys
@@ -43,6 +44,16 @@ def main():
     force = '--force' in sys.argv
     os.makedirs(OUT, exist_ok=True)
     store_rooms = [os.path.join(IMG, 'place-front.webp')]  # 부산본점 외관(간판이 보이는 사진, 사용자 선택 2026-10-29)
+    if os.environ.get('WEBBLOG'):   # 서브도메인 블로그(deploy_blog.sh): blog-home·blog(목록)·blog-<글 slug> 만, 매번 다시 (본 사이트 글과 slug 가 겹쳐도 블로그 제목으로)
+        import glob
+        items = [('blog-home', '도로시펫 블로그', '충남·충북 펫샵 창업 · 가맹 상담', store_rooms), ('blog', '도로시펫 블로그 전체 글', '분양샵 가맹 창업', store_rooms)]
+        for f in glob.glob(os.path.join(ROOT, 'content', 'webblog', '[!_]*.md')):
+            head = open(f, encoding='utf-8').read().split('---')[1]
+            meta = dict((l.split(':', 1)[0].strip(), l.split(':', 1)[1].strip().strip('"')) for l in head.strip().splitlines() if ':' in l)
+            kw, rg = meta.get('keyword') or meta['title'], meta.get('region', '').strip()
+            items.append((f"blog-{meta['slug']}", kw if not rg or rg in kw else f'{rg} {kw}', '도로시펫 가맹 창업 상담', store_rooms))
+        for slug, title, sub, photos in items: card(title, sub, photos[0], os.path.join(OUT, f'{slug}.jpg'))
+        print(f'og {len(items)}장 생성 (WEBBLOG)'); return
     pages = json.load(open(os.path.join(ROOT, 'data', 'pages.json'), encoding='utf-8'))
     items = [('home', '도로시펫 가맹 창업', '상담부터 오픈까지 11단계', [os.path.join(IMG, 'place-front.webp')])]
     import glob, re as _re
