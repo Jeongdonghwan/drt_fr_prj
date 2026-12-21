@@ -350,6 +350,139 @@
    "status": "written",
    "slug": "펫샵-오픈-첫-달-할-일",
    "date": null
+  },
+  {
+   "keyword": "프랜차이즈 정보공개서",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-정보공개서-읽는-순서",
+   "date": null
+  },
+  {
+   "keyword": "가맹거래사",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "가맹거래사-도움-받는-방법",
+   "date": null
+  },
+  {
+   "keyword": "소상공인 창업대출",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "소상공인-창업대출-알아볼-때",
+   "date": null
+  },
+  {
+   "keyword": "프랜차이즈 박람회",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-박람회-가기-전-준비",
+   "date": null
+  },
+  {
+   "keyword": "차액가맹금",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "차액가맹금이란-확인하는-법",
+   "date": null
+  },
+  {
+   "keyword": "프랜차이즈 순위",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-순위-보는-법",
+   "date": null
+  },
+  {
+   "keyword": "가맹비",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "가맹비-교육비-보증금-구분",
+   "date": null
+  },
+  {
+   "keyword": "가맹사업법",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "가맹사업법-예비-점주가-알아둘-것",
+   "date": null
+  },
+  {
+   "keyword": "가맹점주",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "가맹점주-되기-전-하루-일과",
+   "date": null
+  },
+  {
+   "keyword": "프랜차이즈 분쟁",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-분쟁-예방하는-법",
+   "date": null
+  },
+  {
+   "keyword": "프랜차이즈 본사",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-본사-믿을-만한지-보는-기준",
+   "date": null
+  },
+  {
+   "keyword": "가맹점 모집",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "가맹점-모집-광고-읽는-법",
+   "date": null
+  },
+  {
+   "keyword": "프랜차이즈 컨설팅",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-컨설팅-업체-이용-전-확인",
+   "date": null
+  },
+  {
+   "keyword": "동물판매업 교육",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "동물판매업-영업자-교육-준비",
+   "date": null
+  },
+  {
+   "keyword": "프랜차이즈 양도양수",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-양도양수-계약서-확인",
+   "date": null
+  },
+  {
+   "keyword": "프랜차이즈 광고",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-광고비-분담-확인",
+   "date": null
+  },
+  {
+   "keyword": "정보공개서 열람",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "정보공개서-열람-후-14일-계획",
+   "date": null
+  },
+  {
+   "keyword": "프랜차이즈 가맹점",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "프랜차이즈-가맹점-방문해서-물을-것",
+   "date": null
+  },
+  {
+   "keyword": "가맹계약서",
+   "pattern": "확인",
+   "status": "written",
+   "slug": "가맹계약서-조항-읽는-순서",
+   "date": null
   }
  ]
 }
